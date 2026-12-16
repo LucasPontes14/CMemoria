@@ -8,5 +8,5 @@ class Comentario(db.Model, UserMixin):
     body = db.Column(db.String(2000), nullable = False)
     slug = db.Column(db.String(255), unique = True, nullable=False)
     data_hora = db.Column(db.DateTime)
-    usuario = db.relationship("Usuario")
+    usuario = db.relationship("Usuario", back_populates="comentarios")
     conteudo = db.relationship("Conteudo", back_populates="comentarios")

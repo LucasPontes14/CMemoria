@@ -1,17 +1,13 @@
-<!doctype html>
-<html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>Contato — CMemória</title>
-        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')  }}">
-    </head>
-    <body data-page="contato">
-        <div id="loader" class="loader">
-            <span></span>
-        </div>
-        <div id="app"></div>
-        <script type="module" src="{{ url_for('static', filename='js/script.js') }}"></script>
-    </body>
-    </html>
+{% extends "base.html" %}
+{% block title %}Contato — CMemória{% endblock %}
+{% block page %}contato{% endblock %}
+{% block content %}
+<main>
+<section class="page-hero" style="--page-image:url('https://images.unsplash.com/photo-1544213456-bc37cb97df74?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1800')"><div><p>Fale com nossa equipe</p><h1>Contato</h1>
+<nav><a href="/">Início</a><i class="fa-solid fa-angle-right"></i><span>Contato</span>
+</nav></div>
+</section>
+<section class="section"><div class="container contact-page"><div class="contact-info reveal"><p class="section-label">Entre em contato</p><h2>Vamos conversar sobre história?</h2><p>Envie sua dúvida, proposta de parceria ou solicitação de visita.</p><div><i class="fa-solid fa-location-dot"></i><span><strong>Endereço</strong>São Paulo, Brasil</span></div><div><i class="fa-solid fa-envelope"></i><span><strong>E-mail</strong>cmemoriaifrn@gmail.com</span></div><div><i class="fa-solid fa-phone"></i><span><strong>Telefone</strong>+55 11 4000-2025</span></div></div><form class="contact-page-form reveal"><div><label>Nome<input required placeholder="Seu nome"></label><label>E-mail<input required type="email" placeholder="nome@exemplo.com"></label></div><label>Assunto<input required placeholder="Como podemos ajudar?"></label><label>Mensagem<textarea required rows="6" placeholder="Escreva sua mensagem"></textarea></label><button class="pill-button" type="submit">Enviar mensagem</button><small class="form-message"></small></form></div>
+</section>
+</main>
+{% endblock %}

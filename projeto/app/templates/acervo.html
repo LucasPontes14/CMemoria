@@ -1,15 +1,21 @@
-<!doctype html>
-<html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>Acervo — CMemória</title><link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')  }}">
-    </head>
-    <body data-page="acervo">
-        <div id="loader" class="loader">
-            <span></span>
-        </div>
-        <div id="app"></div>
-        <script type="module" src="{{ url_for('static', filename='js/script.js') }}"></script>
-    </body></html>
+{% extends "base.html" %}
+{% block title %}Acervo — CMemória{% endblock %}
+{% block page %}acervo{% endblock %}
+{% block content %}
+<main>
+<section class="page-hero" style="--page-image:url('https://images.unsplash.com/photo-1631713215053-cc2df30dc6e9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1800')"><div><p>Coleções digitais</p><h1>Nosso Acervo</h1>
+<nav><a href="/">Início</a><i class="fa-solid fa-angle-right"></i><span>Nosso Acervo</span>
+</nav></div>
+</section>
+<section class="section"><div class="container">
+<header class="section-title reveal"><p class="section-label centered-label">Explore as coleções</p><h2>Uma história para cada curiosidade</h2><p>Documentos, objetos e imagens que conectam diferentes povos e épocas.</p>
+</header><div class="card-grid">
+<article class="history-card reveal"><img src="https://images.unsplash.com/photo-1583306346437-f2143c0f11fc?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=900" alt="Antiguidade"><div class="card-default"><h3>Antiguidade</h3><a href="/periodos.html">Explorar coleção</a></div><div class="card-hover"><h3>Antiguidade</h3><p>Descubra fontes, objetos e narrativas deste período.</p><a class="pill-button" href="/periodos.html">Ver coleção</a></div>
+</article>
+<article class="history-card reveal"><img src="https://images.unsplash.com/photo-1677690489325-e6a4d2594d76?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=900" alt="Idade Média"><div class="card-default"><h3>Idade Média</h3><a href="/periodos.html">Explorar coleção</a></div><div class="card-hover"><h3>Idade Média</h3><p>Descubra fontes, objetos e narrativas deste período.</p><a class="pill-button" href="/periodos.html">Ver coleção</a></div>
+</article>
+<article class="history-card reveal"><img src="https://images.unsplash.com/photo-1616036902568-fa623d8f0c0a?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=900" alt="Era Moderna"><div class="card-default"><h3>Era Moderna</h3><a href="/periodos.html">Explorar coleção</a></div><div class="card-hover"><h3>Era Moderna</h3><p>Descubra fontes, objetos e narrativas deste período.</p><a class="pill-button" href="/periodos.html">Ver coleção</a></div>
+</article></div></div>
+</section>
+</main>
+{% endblock %}

@@ -1,41 +1,79 @@
-from app import app
-from flask import render_template, redirect, flash, request, url_for
-from flask_wtf import FlaskForm
-from flask_pagedown import PageDown
-from flask_pagedown.fields import PageDownField
-from wtforms.fields import SubmitField
-import markdown
-import bleach
+from urllib.parse import urljoin, urlparse
 
-from .models.conteudo import Conteudo
+from app import app
+from flask import (
+    render_template, redirect, flash, request, url_for, session, abort, Response,
+)
+from flask_login import current_user, login_required, login_user, logout_user
+from datetime import timedelta
+from app.forms.LoginForm import LoginForm
+from app.forms.UsuarioForm import UsuarioForm
+from app.forms.DeletarContaForm import DeletarContaForm
+from app.monumentos import MONUMENTOS, MONUMENTOS_POR_SLUG, buscar
+from app.services.UsuarioService import UsuarioService
+from app.services.AuthenticatioService import AuthenticationService
+from app.services.QRCodeService import QRCodeService
+from app.services.VisitaService import VisitaService
+
+
+@app.template_filter('data_br')
+def data_br(valor):
+    return (valor - timedelta(hours=3)).strftime('%d/%m/%Y às %H:%M') if valor else ''
+
+
+def _destino_seguro(destino):
+    if not destino:
+        return None
+    base = urlparse(request.host_url)
+    alvo = urlparse(urljoin(request.host_url, destino))
+    if alvo.scheme in ('http', 'https') and alvo.netloc == base.netloc:
+        return destino
+    return None
+
+
+def _mensagem_visita(slug, resultado):
+    nome = MONUMENTOS_POR_SLUG[slug]['nome']
+    if resultado == VisitaService.NOVA:
+        flash(f'Visita registrada: {nome}! Veja seu progresso no mapa da página inicial.', 'success')
+    else:
+        flash(f'Você já havia registrado a visita a {nome}.', 'success')
+
+
+def _apos_autenticar():
+    slug = session.pop('visita_pendente', None)
+    if slug in MONUMENTOS_POR_SLUG:
+        _mensagem_visita(slug, VisitaService.registrar(current_user, slug))
+        return redirect(url_for(MONUMENTOS_POR_SLUG[slug]['endpoint']))
+    return redirect(_destino_seguro(request.args.get('next')) or url_for('inicio'))
+
 
 @app.route('/')
-def home():
-    return render_template('index.html')
-
-@app.route('/login.html')
-def login():
-    return render_template('login.html')
+def inicio():
+    visitados = set()
+    if current_user.is_authenticated:
+        visitados = set(VisitaService.visitas_do_usuario(current_user))
+    return render_template('index.html', monumentos=MONUMENTOS, visitados=visitados, total=len(MONUMENTOS))
 
 @app.route('/sobre.html')
 def sobre():
-    return render_template('sobre.html')
+    img = QRCodeService.gerar_qr_code("https://www.google.com.br")
+    return render_template('sobre.html', qr_code=img)
 
-@app.route('/periodos.html')
+@app.route('/santuario.html')
 def santuario():
-    return render_template('periodos.html')
+    return render_template('santuario.html')
 
-@app.route('/lugares.html')
+@app.route('/verde-nasce.html')
 def verde_nasce():
-    return render_template('lugares.html')
+    return render_template('verde-nasce.html')
 
-@app.route('/pesquisadores.html')
+@app.route('/solar-antunes.html')
 def solar_antunes():
-    return render_template('pesquisadores.html')
+    return render_template('solar-antunes.html')
 
-@app.route('/visitas.html')
+@app.route('/usina.html')
 def sao_francisco():
-    return render_template('visitas.html')
+    return render_template('usina.html')
 
 @app.route('/mercado-publico.html')
 def mercado_publico():
@@ -52,3 +90,90 @@ def museu_nilo_pereira():
 @app.route('/estacao-ferroviaria.html')
 def estacao_ferroviaria():
     return render_template('estacao-ferroviaria.html')
+
+@app.route('/contato.html')
+def contato():
+    return render_template('contato.html')
+
+
+@app.route('/visitar/<slug>')
+def visitar(slug):
+    if slug not in MONUMENTOS_POR_SLUG:
+        abort(404)
+    if not current_user.is_authenticated:
+        session['visita_pendente'] = slug
+        flash('Entre ou crie sua conta para registrar a visita a este monumento.', 'success')
+        return redirect(url_for('login'))
+    _mensagem_visita(slug, VisitaService.registrar(current_user, slug))
+    return redirect(url_for(MONUMENTOS_POR_SLUG[slug]['endpoint']))
+
+
+@app.route('/qrcode/<slug>.png')
+def qrcode_monumento(slug):
+    if slug not in MONUMENTOS_POR_SLUG:
+        abort(404)
+    base = app.config.get('SITE_URL', '').rstrip('/')
+    caminho = url_for('visitar', slug=slug)
+    endereco = base + caminho if base else url_for('visitar', slug=slug, _external=True)
+    return Response(QRCodeService.gerar_png(endereco), mimetype='image/png')
+
+
+@app.route('/busca')
+def busca():
+    termo = request.args.get('q', '').strip()[:100]
+    visitados = set(VisitaService.visitas_do_usuario(current_user)) if current_user.is_authenticated else set()
+    return render_template('busca.html', termo=termo, resultados=buscar(termo), visitados=visitados)
+
+
+@app.route('/login.html', methods=["GET", "POST"])
+def login():
+    formulario = LoginForm()
+    if formulario.validate_on_submit():
+        if AuthenticationService.login(formulario):
+            flash("Login realizado com sucesso!", "success")
+            return _apos_autenticar()
+        flash("E-mail ou senha inválidos.", "error")
+    return render_template("login.html", title="Login", form=formulario)
+
+@app.route("/register.html", methods=["GET", "POST"])
+def register():
+    if current_user.is_authenticated:
+        return redirect(url_for("inicio"))
+    formulario = UsuarioForm()
+    if formulario.validate_on_submit():
+        usuario = UsuarioService.register(formulario)
+        if usuario is None:
+            formulario.email.errors.append("Este e-mail já está cadastrado.")
+        else:
+            login_user(usuario)
+            flash("Cadastro realizado com sucesso! Bem-vindo(a) ao CMemória.", "success")
+            return _apos_autenticar()
+
+    return render_template("register.html", title="Cadastro", form=formulario)
+
+@app.route('/logout', methods=["POST"])
+@login_required
+def logout():
+    logout_user()
+    session.pop('visita_pendente', None)
+    flash("Você saiu da sua conta.", "success")
+    return redirect(url_for("inicio"))
+
+@app.route('/conta.html', methods=["GET", "POST"])
+@login_required
+def conta():
+    formulario = DeletarContaForm()
+    if formulario.validate_on_submit():
+        usuario = current_user._get_current_object()
+        if not AuthenticationService.senha_confere(usuario, formulario.password.data):
+            formulario.password.errors.append("Senha incorreta.")
+        else:
+            logout_user()
+            if UsuarioService.remover_user(usuario):
+                flash("Sua conta e seus dados foram excluídos.", "success")
+            else:
+                flash("Não foi possível excluir a conta. Tente novamente.", "error")
+            return redirect(url_for("inicio"))
+    visitas = VisitaService.visitas_do_usuario(current_user)
+    return render_template("conta.html", title="Minha conta", form=formulario,
+                           monumentos=MONUMENTOS, visitas=visitas, total=len(MONUMENTOS))

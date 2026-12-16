@@ -1,17 +1,26 @@
-<!doctype html>
-<html lang="pt-BR">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width,initial-scale=1">
-        <title>Museu Nilo Pereira — CMemória</title>
-        <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css')  }}">
-    </head>
-    <body data-page="museu">
-        <div id="loader" class="loader">
-            <span></span>
-        </div><div id="app"></div>
-        <script type="module" src="{{ url_for('static', filename='js/script.js') }}"></script>
-    </body>
-    </html>
+{% extends "base.html" %}
+{% block title %}Museu Nilo Pereira — CMemória{% endblock %}
+{% block page %}museu{% endblock %}
+{% block content %}
+<main>
+<section class="page-hero" style="--page-image:url('https://images.unsplash.com/photo-1583306346437-f2143c0f11fc?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=900')"><div><p>Monumentos de Ceará-Mirim</p><h1>Museu Nilo Pereira</h1>
+<nav><a href="/">Início</a><i class="fa-solid fa-angle-right"></i><span>Museu Nilo Pereira</span>
+</nav></div>
+</section>
+<section class="section monument-page"><div class="container">
+<header class="section-title reveal"><p class="section-label centered-label">Patrimônio cultural</p><h2>Museu Nilo Pereira</h2><p>Conheça a história, a arquitetura e a memória preservada neste monumento de Ceará-Mirim.</p>
+</header><div class="monument-single">
+<article class="place reveal"><img src="https://images.unsplash.com/photo-1583306346437-f2143c0f11fc?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=900" alt="Museu Nilo Pereira"><span class="place-symbol"><i class="fa-solid fa-building-columns"></i></span><h3>Museu Nilo Pereira</h3>
+</article><div class="monument-copy reveal"><p style="text-align: justify; text-indent: 2em">O Museu Nilo Pereira, antes casarão do Engenho Guaporé, foi construído em 1850, inspirado no estilo neoclássico. Instalado no topo de uma colina, possui uma localização privilegiada, com uma
+belíssima vista panorâmica da cidade.</p>
+<p style="text-align: justify; text-indent: 2em">A casa grande foi residência do segundo vice-presidente da província do Rio Grande do Norte, Vicente Nelson Pereira, genro do Barão de Ceará-Mirim, casado com Isabel Augusta Duarte Varela, nas terras do sítio Bonito que foi adquirida através de uma troca com o sítio Ilha Bela.</p>
+<p style="text-align: justify; text-indent: 2em">Não se sabe, precisamente, quando aconteceu a desativação das atividades de produção de açúcar, entretanto no anuário de produção de 1925, ele aparece como fechado.</p>
+<p style="text-align: justify; text-indent: 2em"> Das edificações ligadas ao engenho restou somente a casa grande, construída em
+meados do século XIX por Vicente Inácio Pereira.</p>
+<p style="text-align: justify; text-indent: 2em">&quot;[...]Construída no estilo neoclássico, apresenta partido de planta retangular,
+desenvolvida em um pavimento, notando-se ainda a presença de um sótão. Sua cobertura é feita em duas águas. A acsa [sic] apresenta uma fachada simétrica emoldurada por colunas e cimalha. Possui uma janela central, ladeada por duas portas de acesso, e seis outras janelas, todas em arcos plenos,com [sic] cercaduras de massa. As esquadrias são de venezianas, de madeira pintada e vidros, com bandeiras de vidro, dispostos em forma de rosácea.[...]&quot;(FUNDAÇÃO JOSÉ AUGUSTO, 1988).</p>
+<p style="text-align: justify; text-indent: 2em"> No final dos anos 1960, o prédio apresentava-se em precário estado de conservação. No ano de 1979, o prédio foi restaurado pela Fundação José Augusto e sendo posteriormente tombado pelo governo do estado em 16 de dezembro de 1988.Transformado em museu, recebeu a denominação de “Museu de Nilo Pereira”, sendo responsabilidade da Fundação José Augusto em parceria com a Prefeitura Municipal de Ceará-Mirim.</p>
+<p style="text-align: justify; text-indent: 2em">Atualmente, o lugar que deveria guardar a história do município, guarda ruínas e pichações.</p><a class="pill-button" href="/">Voltar ao mapa</a></div></div></div>
+</section>
+</main>
+{% endblock %}
