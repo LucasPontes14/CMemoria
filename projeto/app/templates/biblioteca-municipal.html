@@ -3,21 +3,15 @@
 {% block page %}biblioteca{% endblock %}
 {% block content %}
 <main>
-<section class="page-hero" style="--page-image:url('https://images.unsplash.com/photo-1631713215053-cc2df30dc6e9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1800')"><div><p>Monumentos de Ceará-Mirim</p><h1>Biblioteca Municipal</h1>
+<section class="page-hero" style="--page-image: url('{{ url_for('static', filename='img/biblioteca-municipal.jpg') }}')"><div><p>Monumentos de Ceará-Mirim</p><h1>Biblioteca Municipal</h1>
 <nav><a href="/">Início</a><i class="fa-solid fa-angle-right"></i><span>Biblioteca Municipal</span>
 </nav></div>
 </section>
 <section class="section monument-page"><div class="container">
 <header class="section-title reveal"><p class="section-label centered-label">Patrimônio cultural</p><h2>Biblioteca Municipal</h2><p>Conheça a história, a arquitetura e a memória preservada neste monumento de Ceará-Mirim.</p>
-</header><div class="monument-single">
+<div class="monument-single">
 <article class="place reveal"><img src="https://images.unsplash.com/photo-1631713215053-cc2df30dc6e9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1800" alt="Biblioteca Municipal"><span class="place-symbol"><i class="fa-solid fa-book-open"></i></span><h3>Biblioteca Municipal</h3>
-</article><div class="monument-copy reveal"><p style="text-align: justify; text-indent: 2em">A Biblioteca Pública Municipal Dr. José Pacheco Dantas foi criada pelo prefeito da época Ângelo Pessoa Bezerra, no dia 14 de agosto de 1945, funcionando como um dos salões da Prefeitura.</p>
-<p style="text-align: justify; text-indent: 2em">Ela iniciou suas atividades dentro do prédio da antiga Intendência Municipal, que na época ainda abrigava o gabinete do Prefeito, as secretarias do município e a Câmara de Vereadores.</p>
-<p style="text-align: justify; text-indent: 2em">O acervo teve como principal responsável o senhor Rafael Fernandes Sobral, ex-vereador, estudioso e pesquisador da história ceará-mirinense, considerado o primeiro diretor da biblioteca, que teve grande importância na coleta de material para ser publicado como contribuição à História do Ceará-Mirim.</p>
-<p style="text-align: justify; text-indent: 2em">Drª Lúcia Brandão, professora, foi nomeada para ser Representante do Instituto Nacional do Livro em Ceará-Mirim pelo prefeito que assumiu a administração municipal naquele período. Com isso, ela acumulou com o cargo de Diretora da Biblioteca Municipal e fez um trabalho admirável renovando o acervo e mudando a localidade da biblioteca para um prédio na Rua Boa Ventura de Sá, onde está localizada até os dias de hoje.</p>
-<p style="text-align: justify; text-indent: 2em">Foi nomeada interinamente para o cargo de diretora da Biblioteca de Abreu, a professora Luiza Margarida Mendes de Abreu, que passou o cargo para a senhorita Lêda Maria Dantas Câmara que primou pela conservação do acervo e o bom atendimento ao público. Durante sua gestão, a biblioteca recebeu o título de Biblioteca Modelo do Rio Grande do Norte, outorgado pela Fundação José Augusto.</p>
-<p style="text-align: justify; text-indent: 2em">Algumas outras nomeações ocorreram e trouxeram mudanças e períodos obscuros durante determinadas administrações municipais e até fechou por um certo intervalo de tempo, que durou uma década inteira, além do tempo que durou fechada para a ocorrência de uma reforma no governo da Prefeita Edinólia Mello. Foi nesse período que o acervo e todos os funcionários ficaram em outro local, especificamente na Avenida Enéas Cavalvanti.</p>
-<p style="text-align: justify; text-indent: 2em">Em outras gestões, a biblioteca tomou rumos diferentes que trouxeram diversos projetos culturais, como oficinas de leitura para professores e funcionários de bibliotecas escolares; Cursos de desenho; Criação do Projeto &quot;A biblioteca nas Escolas&quot;; Renovação e exposição do acervo bibliográfico através da compra e da doação de livros pela comunidade, entre outros projetos e iniciativas.</p><a class="pill-button" href="/">Voltar ao mapa</a></div></div></div>
+</article><div class="monument-copy reveal"><div class="rich-text">{{ texto|markdown }}</div>{% include "partials/editar-conteudo.html" %}<a class="pill-button" href="/">Voltar ao mapa</a></div></div></div>
 </section>
 </main>
 {% endblock %}

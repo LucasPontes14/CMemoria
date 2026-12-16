@@ -8,10 +8,9 @@ from werkzeug.security import generate_password_hash
 class UsuarioService():
     @staticmethod
     def register(formulario):
-        username = formulario.username.data.strip()
         email = formulario.email.data.strip().lower()
         senha_hash = generate_password_hash(formulario.password.data)
-        novo_usuario = Usuario(username=username, email=email, password_hash=senha_hash)
+        novo_usuario = Usuario(username=formulario.username.data, email=email, password_hash=senha_hash)
         db.session.add(novo_usuario)
         try:
             db.session.commit()

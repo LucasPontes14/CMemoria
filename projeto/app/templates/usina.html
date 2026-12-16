@@ -3,7 +3,7 @@
 {% block page %}usina{% endblock %}
 {% block content %}
 <main>
-<section class="page-hero" style="--page-image:url('https://images.unsplash.com/photo-1631713215053-cc2df30dc6e9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1800')"><div><p>Monumentos de Ceará-Mirim</p><h1>Usina São Francisco</h1>
+<section class="page-hero" style="--page-image: url('{{ url_for('static', filename='img/usina.jpg') }}')"><div><p>Monumentos de Ceará-Mirim</p><h1>Usina São Francisco</h1>
 <nav><a href="/">Início</a><i class="fa-solid fa-angle-right"></i><span>Usina São Francisco</span>
 </nav></div>
 </section>
@@ -11,8 +11,7 @@
 <header class="section-title reveal"><p class="section-label centered-label">Patrimônio cultural</p><h2>Usina São Francisco</h2><p>Conheça a história, a arquitetura e a memória preservada neste monumento de Ceará-Mirim.</p>
 </header><div class="monument-single">
 <article class="place reveal"><img src="https://images.unsplash.com/photo-1631713215053-cc2df30dc6e9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1800" alt="Usina São Francisco"><span class="place-symbol"><i class="fa-solid fa-gears"></i></span><h3>Usina São Francisco</h3>
-</article><div class="monument-copy reveal"><p style="text-align: justify; text-indent: 2em">A Usina São Francisco, altamente procurada pela elite local para a realização de festas grandiosas e encanfadoras para a sociedade além da de Ceará-Mirim, em certo momento de sua existência passou a ser administrada pelo empresário Dr. Geraldo Melo, vice-governador, Governador do Rio Grande do Norte e Senador da República, sofrendo algumas alterações em sua estrutura para poder abrigar o escritório da Usina até chegar na configuração atual.</p>
-<p style="text-align: justify; text-indent: 2em">Foi diante do comando do Dr., que a Usina passou a ser Companhia Açucareira Vale do Ceará-Mirim. Ele implantou um consultório com médicos e dentistas dispostos à atender aos trabalhadores da Usina e seus familiares, mas também pessoas da comunidade que buscavam por seus serviços. Mas foi durante esse comanso também que ela chegou ao estado falido na atualidade, além de possuir agora uma estrutura altamente deteriorada, como praticamente todos os engenhos do vale, que se encontram em fogo morto, tornando a cidade um território fantasmagórico com suas ruínas preenchendo os bueiros e chaminés que antes fumegavam a fumaça do mel, da rapadura e do açúcar, que foram essenciais na economia do Vale de Ceará-Mirim.</p><a class="pill-button" href="/">Voltar ao mapa</a></div></div></div>
+</article><div class="monument-copy reveal"><div class="rich-text">{{ texto|markdown }}</div>{% include "partials/editar-conteudo.html" %}<a class="pill-button" href="/">Voltar ao mapa</a></div></div></div>
 </section>
 </main>
 {% endblock %}

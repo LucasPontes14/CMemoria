@@ -1,5 +1,5 @@
 from app import db
-from app.models import Localidade, Visita
+from app.models import Conteudo, Localidade, Visita
 from app.monumentos import MONUMENTOS_POR_SLUG
 import sqlalchemy as sa
 from sqlalchemy.exc import IntegrityError
@@ -10,11 +10,12 @@ class VisitaService():
     REPETIDA = "repetida"
 
     @staticmethod
-    def _localidade(slug):
+    def obter_localidade(slug):
         localidade = Localidade.query.filter_by(slug=slug).first()
         if localidade:
             return localidade
-        localidade = Localidade(slug=slug, nome=MONUMENTOS_POR_SLUG[slug]["nome"])
+        conteudo = Conteudo.query.filter_by(slug=slug).first()
+        localidade = Localidade(slug=slug, nome=MONUMENTOS_POR_SLUG[slug]["nome"], conteudo_id=conteudo.id if conteudo else None)
         db.session.add(localidade)
         try:
             db.session.commit()
@@ -27,7 +28,7 @@ class VisitaService():
     def registrar(usuario, slug):
         if slug not in MONUMENTOS_POR_SLUG:
             return None
-        localidade = VisitaService._localidade(slug)
+        localidade = VisitaService.obter_localidade(slug)
         ja_visitou = Visita.query.filter_by(usuario_id=usuario.id, localidade_id=localidade.id).first()
         if ja_visitou:
             return VisitaService.REPETIDA

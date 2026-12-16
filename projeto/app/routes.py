@@ -1,4 +1,9 @@
+from functools import wraps
 from urllib.parse import urljoin, urlparse
+
+import bleach
+import markdown
+from markupsafe import Markup
 
 from app import app
 from flask import (
@@ -9,16 +14,43 @@ from datetime import timedelta
 from app.forms.LoginForm import LoginForm
 from app.forms.UsuarioForm import UsuarioForm
 from app.forms.DeletarContaForm import DeletarContaForm
+from app.forms.ConteudoForm import ConteudoForm
 from app.monumentos import MONUMENTOS, MONUMENTOS_POR_SLUG, buscar
 from app.services.UsuarioService import UsuarioService
 from app.services.AuthenticatioService import AuthenticationService
 from app.services.QRCodeService import QRCodeService
 from app.services.VisitaService import VisitaService
+from app.services.ConteudoService import ConteudoService
 
 
 @app.template_filter('data_br')
 def data_br(valor):
     return (valor - timedelta(hours=3)).strftime('%d/%m/%Y às %H:%M') if valor else ''
+
+
+TAGS_PERMITIDAS = ['p', 'br', 'hr', 'h2', 'h3', 'h4', 'strong', 'em', 'ul', 'ol', 'li', 'blockquote', 'a', 'img']
+ATRIBUTOS_PERMITIDOS = {'a': ['href', 'title'], 'img': ['src', 'alt', 'title']}
+
+
+@app.template_filter('markdown')
+def markdown_filter(texto):
+    html = markdown.markdown(texto or '')
+    limpo = bleach.clean(html, tags=TAGS_PERMITIDAS, attributes=ATRIBUTOS_PERMITIDOS, strip=True)
+    return Markup(bleach.linkify(limpo))
+
+
+def admin_required(view):
+    @wraps(view)
+    @login_required
+    def decorada(*args, **kwargs):
+        if not current_user.is_admin:
+            abort(403)
+        return view(*args, **kwargs)
+    return decorada
+
+
+def _pagina_monumento(slug):
+    return render_template(f'{slug}.html', slug=slug, texto=ConteudoService.texto(slug))
 
 
 def _destino_seguro(destino):
@@ -61,35 +93,35 @@ def sobre():
 
 @app.route('/santuario.html')
 def santuario():
-    return render_template('santuario.html')
+    return _pagina_monumento('santuario')
 
 @app.route('/verde-nasce.html')
 def verde_nasce():
-    return render_template('verde-nasce.html')
+    return _pagina_monumento('verde-nasce')
 
 @app.route('/solar-antunes.html')
 def solar_antunes():
-    return render_template('solar-antunes.html')
+    return _pagina_monumento('solar-antunes')
 
 @app.route('/usina.html')
 def sao_francisco():
-    return render_template('usina.html')
+    return _pagina_monumento('usina')
 
 @app.route('/mercado-publico.html')
 def mercado_publico():
-    return render_template('mercado-publico.html')
+    return _pagina_monumento('mercado-publico')
 
 @app.route('/biblioteca-municipal.html')
 def biblioteca_municipal():
-    return render_template('biblioteca-municipal.html')
+    return _pagina_monumento('biblioteca-municipal')
 
 @app.route('/museu-nilo-pereira.html')
 def museu_nilo_pereira():
-    return render_template('museu-nilo-pereira.html')
+    return _pagina_monumento('museu-nilo-pereira')
 
 @app.route('/estacao-ferroviaria.html')
 def estacao_ferroviaria():
-    return render_template('estacao-ferroviaria.html')
+    return _pagina_monumento('estacao-ferroviaria')
 
 @app.route('/contato.html')
 def contato():
@@ -177,3 +209,18 @@ def conta():
     visitas = VisitaService.visitas_do_usuario(current_user)
     return render_template("conta.html", title="Minha conta", form=formulario,
                            monumentos=MONUMENTOS, visitas=visitas, total=len(MONUMENTOS))
+
+
+@app.route('/admin/conteudo/<slug>', methods=["GET", "POST"])
+@admin_required
+def editar_conteudo(slug):
+    if slug not in MONUMENTOS_POR_SLUG:
+        abort(404)
+    conteudo = ConteudoService.obter_ou_criar(slug)
+    formulario = ConteudoForm(obj=conteudo)
+    if formulario.validate_on_submit():
+        if ConteudoService.salvar(conteudo, formulario.body.data):
+            flash("Conteúdo salvo com sucesso!", "success")
+            return redirect(url_for(MONUMENTOS_POR_SLUG[slug]['endpoint']))
+        flash("Não foi possível salvar o conteúdo.", "error")
+    return render_template("editar-conteudo.html", form=formulario, monumento=MONUMENTOS_POR_SLUG[slug], slug=slug)

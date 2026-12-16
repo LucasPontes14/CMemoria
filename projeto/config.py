@@ -14,3 +14,6 @@ class Config:
     )
 
     SITE_URL = os.getenv("SITE_URL", "")
+    ADMIN_EMAILS = [e.strip().lower() for e in os.getenv("ADMIN_EMAILS", "").split(",") if e.strip()]
+
+    ADMIN_EMAILS = ["salviano.lucas@escolar.ifrn.edu.br"]
