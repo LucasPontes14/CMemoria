@@ -3,15 +3,40 @@
 {% block page %}santuario{% endblock %}
 {% block content %}
 <main>
-<section class="page-hero" style="--page-image: url('{{ url_for('static', filename='img/santuario.jpg') }}')"><div><p>Monumentos de Ceará-Mirim</p><h1>Santuário Nossa Senhora da Conceição</h1>
-<nav><a href="/">Início</a><i class="fa-solid fa-angle-right"></i><span>Santuário Nossa Senhora da Conceição</span>
-</nav></div>
-</section>
-<section class="section monument-page"><div class="container">
-<header class="section-title reveal"><p class="section-label centered-label">Patrimônio cultural</p><h2>Santuário Nossa Senhora da Conceição</h2><p>Conheça a história, a arquitetura e a memória preservada neste monumento de Ceará-Mirim.</p>
-</header><div class="monument-single">
-<article class="place reveal"><img src="{{ url_for('static', filename='img/artes/santuario.jpg') }}" alt="Santuário Nossa Senhora da Conceição">
-<div class="monument-copy reveal"><div class="rich-text">{{ texto|markdown }}</div>{% include "partials/editar-conteudo.html" %}<a class="pill-button" href="/">Voltar ao mapa</a></div></div></div>
-</section>
+  <section class="page-hero" style="--page-image: url('{{ url_for('static', filename='img/santuario.jpg') }}')">
+    <div>
+      <p>Monumentos de Ceará-Mirim</p>
+      <h1>Santuário Nossa Senhora da Conceição</h1>
+      <nav>
+        <a href="/">Início</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <span>Santuário Nossa Senhora da Conceição</span>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section monument-page">
+    <div class="container">
+      <header class="section-title reveal">
+        <p class="section-label centered-label">Patrimônio cultural</p>
+        <h2>Santuário Nossa Senhora da Conceição</h2>
+        <p>Conheça a história, a arquitetura e a memória preservada neste monumento de Ceará-Mirim.</p>
+      </header>
+
+      <div class="monument-single">
+        <article class="place reveal">
+          <img src="{{ url_for('static', filename='img/artes/santuario.jpg') }}" alt="Santuário Nossa Senhora da Conceição">
+          <span class="place-symbol"><i class="fa-solid fa-church"></i></span>
+          <h3>Santuário Nossa Senhora da Conceição</h3>
+        </article>
+
+        <div class="monument-copy reveal">
+          <div class="rich-text">{{ texto|markdown }}</div>
+          {% include "partials/editar-conteudo.html" %}
+          <a class="pill-button" href="/">Voltar ao mapa</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 {% endblock %}
