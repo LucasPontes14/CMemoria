@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sobre — CMemória{% endblock %}
+{% block page %}sobre{% endblock %}
+{% block content %}
+<main>
+<section class="page-hero" style="--page-image:url('https://images.unsplash.com/photo-1631713215053-cc2df30dc6e9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1800')"><div><p>Conheça o projeto</p><h1>Sobre a CMemória</h1>
+<nav><a href="/">Início</a><i class="fa-solid fa-angle-right"></i><span>Sobre a CMemória</span>
+</nav></div>
+</section>
+<section class="section"><div class="container two-columns"><div class="about-collage reveal"><div class="arch-image"><img src="https://images.unsplash.com/photo-1583306346437-f2143c0f11fc?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=900"></div><img class="about-small" src="{{ url_for('static', filename='img/img_panoramica.jpg')}}"></div><div class="about-copy reveal"><p class="section-label">Quem somos?</p><h2>A história pertence a todos.</h2><p style="text-align: justify; text-indent: 2em">Nós somos estudantes do IFRN, campus Ceará-Mirim e idealizamos esse projeto com o intuito de fazer um Projeto Integrador e posteriormente desenvolvê-lo para nosso Trabalho de Conclusão de Curso. Mas além do quesito acadêmico, nosso trabalho preza contribuir para o conhecimento público adequado em relação à nossa cidade. O projeto foca na exibição e transmissão da história de vários monumentos de Ceará-Mirim, que, em conjunto, ajudam a contar a história da cidade, que se encontra hoje invisibilizada. Pretendemos conseguir realizar isso utilizando e unindo as habilidades aprendidas na disciplina de Programação Para Internet com os conceitos da disciplina de História e Cultura e com elementos praticados nas disciplinas de Artes I e Artes II.</p></div>
+
+<!-- <img src="data:image/png;base64,{{ qr_code }}" /> -->
+
+</section>
+</main>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Estação Ferroviária — CMemória{% endblock %}
+{% block page %}estacao{% endblock %}
+{% block content %}
+<main>
+<section class="page-hero" style="--page-image: url('{{ url_for('static', filename='img/estacao-ferroviaria.jpg') }}')"><div><p>Monumentos de Ceará-Mirim</p><h1>Estação Ferroviária</h1>
+<nav><a href="/">Início</a><i class="fa-solid fa-angle-right"></i><span>Estação Ferroviária</span>
+</nav></div>
+</section>
+<section class="section monument-page"><div class="container">
+<header class="section-title reveal"><p class="section-label centered-label">Patrimônio cultural</p><h2>Estação Ferroviária</h2><p>Conheça a história, a arquitetura e a memória preservada neste monumento de Ceará-Mirim.</p>
+</header><div class="monument-single">
+<article class="place reveal"><img src="{{ url_for('static', filename='img/artes/estacao-ferroviaria.jpg') }}" alt="Estação Ferroviária"><span class="place-symbol"><i class="fa-solid fa-train"></i></span><h3>Estação Ferroviária</h3>
+</article><div class="monument-copy reveal"><div class="rich-text">{{ texto|markdown }}</div>{% include "partials/editar-conteudo.html" %}<a class="pill-button" href="/">Voltar ao mapa</a></div></div></div>
+</section>
+</main>
+{% endblock %}
