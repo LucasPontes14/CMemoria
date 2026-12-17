@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Minha conta — CMemória{% endblock %}
+{% block page %}conta{% endblock %}
+
+{% block content %}
+<main>
+  <section class="page-hero" style="--page-image:url('https://images.unsplash.com/photo-1631713215053-cc2df30dc6e9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1800')">
+    <div>
+      <p>Área do usuário</p>
+      <h1>Minha conta</h1>
+      <nav>
+        <a href="{{ url_for('inicio') }}">Início</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <span>Minha conta</span>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container account-page">
+      <div class="account-card reveal">
+        <small class="section-label">Olá, {{ current_user.username }}</small>
+        <h2>Seu progresso</h2>
+        <p class="account-username">{{ current_user.username }}</p>
+        <div class="visit-progress">
+          <strong>{{ visitas|length }} de {{ total }} monumentos visitados</strong>
+          <span class="progress-bar"><i style="width:{{ (visitas|length * 100 / total)|round|int }}%"></i></span>
+        </div>
+        <ul class="visit-list">
+          {% for m in monumentos %}
+            {% set quando = visitas.get(m.slug) %}
+            <li class="{% if quando %}done{% endif %}">
+              <i class="fa-solid {% if quando %}fa-circle-check{% else %}fa-circle{% endif %}"></i>
+              <a href="{{ url_for(m.endpoint) }}">{{ m.nome }}</a>
+              <small>{% if quando %}Visitado em {{ quando|data_br }}{% else %}Escaneie o QR code no local para registrar{% endif %}</small>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="account-card danger reveal">
+        <h2>Excluir conta</h2>
+        <p>Isso apaga sua conta e todo o seu progresso de visitas. Não é possível desfazer.</p>
+        <form class="login-form" method="POST" action="{{ url_for('conta') }}" novalidate
+              onsubmit="return confirm('Tem certeza? Sua conta e seu progresso serão apagados definitivamente.')">
+          {{ form.hidden_tag() }}
+          <label for="{{ form.password.id }}">
+            {{ form.password.label.text }}
+            <div class="password-field">
+              {{ form.password(autocomplete="current-password", placeholder="Digite sua senha") }}
+              <button class="toggle-password" type="button" aria-label="Mostrar senha"><i class="fa-solid fa-eye"></i></button>
+            </div>
+          </label>
+          {% for erro in form.password.errors %}
+            <small class="login-message error"><i class="fa-solid fa-circle-exclamation"></i> {{ erro }}</small>
+          {% endfor %}
+          {{ form.submit(class_="pill-button danger-button") }}
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

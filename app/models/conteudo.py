@@ -6,3 +6,4 @@ class Conteudo(db.Model, UserMixin):
     title = db.Column(db.String(64), index=True, unique=True, nullable=False)
     body = db.Column(db.Text)
     slug = db.Column(db.String(255), unique = True, nullable=False)
+    comentarios = db.relationship("Comentario", back_populates="conteudo")
