@@ -1,0 +1,1 @@
+{% if current_user.is_authenticated and current_user.is_admin %}<a class="pill-button" href="{{ url_for('editar_conteudo', slug=slug) }}"><i class="fa-solid fa-pen"></i>&nbsp;Editar conteúdo</a>{% endif %}

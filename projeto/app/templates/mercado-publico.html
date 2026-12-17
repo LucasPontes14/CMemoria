@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Mercado Público — CMemória{% endblock %}
+{% block page %}mercado{% endblock %}
+{% block content %}
+<main>
+<section class="page-hero" style="--page-image: url('{{ url_for('static', filename='img/mercado-publico.jpg') }}')"><div><p>Monumentos de Ceará-Mirim</p><h1>Mercado Público</h1>
+<nav><a href="/">Início</a><i class="fa-solid fa-angle-right"></i><span>Mercado Público</span>
+</nav></div>
+</section>
+<section class="section monument-page"><div class="container">
+<header class="section-title reveal"><p class="section-label centered-label">Patrimônio cultural</p><h2>Mercado Público</h2><p>Conheça a história, a arquitetura e a memória preservada neste monumento de Ceará-Mirim.</p>
+</header><div class="monument-single">
+<article class="place reveal"><div class="monument-single">
+<article class="place reveal"><img src="https://images.unsplash.com/photo-1668428202528-bf3d5ed88560?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=85&w=900" alt="Mercado Público"><span class="place-symbol"><i class="fa-solid fa-store"></i></span><h3>Mercado Público</h3>
+</article><div class="monument-copy reveal"><div class="rich-text">{{ texto|markdown }}</div>{% include "partials/editar-conteudo.html" %}<a class="pill-button" href="/">Voltar ao mapa</a></div></div></div>
+</section>
+</main>
+{% endblock %}

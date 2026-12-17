@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Editar conteúdo — CMemória{% endblock %}
+{% block page %}editar-conteudo{% endblock %}
+
+{% block content %}
+<main>
+  <section class="page-hero" style="--page-image:url('https://images.unsplash.com/photo-1631713215053-cc2df30dc6e9?crop=entropy&cs=tinysrgb&fit=crop&fm=jpg&q=88&w=1800')">
+    <div>
+      <p>Administração</p>
+      <h1>Editar conteúdo</h1>
+      <nav>
+        <a href="{{ url_for('inicio') }}">Início</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <a href="{{ url_for(monumento.endpoint) }}">{{ monumento.nome }}</a>
+        <i class="fa-solid fa-angle-right"></i>
+        <span>Editar</span>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container editor-page">
+      <h2>{{ monumento.nome }}</h2>
+      <p class="editor-help">Use <code>**negrito**</code>, <code>*itálico*</code>, <code>## Subtítulo</code>, listas com <code>- item</code> e deixe uma linha em branco entre parágrafos. A prévia aparece abaixo do campo.</p>
+      <form class="login-form" method="POST" action="{{ url_for('editar_conteudo', slug=slug) }}" novalidate>
+        {{ form.hidden_tag() }}
+        {{ form.body(rows=16) }}
+        {% for erro in form.body.errors %}
+          <small class="login-message error"><i class="fa-solid fa-circle-exclamation"></i> {{ erro }}</small>
+        {% endfor %}
+        {{ form.submit(class_="pill-button") }}
+        <a class="pill-button" href="{{ url_for(monumento.endpoint) }}">Cancelar</a>
+      </form>
+    </div>
+  </section>
+</main>
+{{ pagedown.include_pagedown() }}
+{% endblock %}
