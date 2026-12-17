@@ -49,15 +49,11 @@ def admin_required(view):
     return decorada
 
 
-<<<<<<< HEAD
 def _endereco_visita(slug):
     base = app.config.get('SITE_URL', '').rstrip('/')
     caminho = url_for('visitar', slug=slug)
     return base + caminho if base else url_for('visitar', slug=slug, _external=True)
 
-
-=======
->>>>>>> eaa05b9c9c28c9daec05468b4fef5f19869924e9
 def _pagina_monumento(slug):
     return render_template(f'{slug}.html', slug=slug, texto=ConteudoService.texto(slug))
 
@@ -153,14 +149,11 @@ def visitar(slug):
 def qrcode_monumento(slug):
     if slug not in MONUMENTOS_POR_SLUG:
         abort(404)
-<<<<<<< HEAD
     return Response(QRCodeService.gerar_png(_endereco_visita(slug)), mimetype='image/png')
-=======
     base = app.config.get('SITE_URL', '').rstrip('/')
     caminho = url_for('visitar', slug=slug)
     endereco = base + caminho if base else url_for('visitar', slug=slug, _external=True)
     return Response(QRCodeService.gerar_png(endereco), mimetype='image/png')
->>>>>>> eaa05b9c9c28c9daec05468b4fef5f19869924e9
 
 
 @app.route('/busca')
