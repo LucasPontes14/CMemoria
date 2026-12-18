@@ -93,8 +93,7 @@ def inicio():
 
 @app.route('/sobre.html')
 def sobre():
-    img = QRCodeService.gerar_qr_code("https://www.google.com.br")
-    return render_template('sobre.html', qr_code=img)
+    return render_template('sobre.html')
 
 @app.route('/santuario.html')
 def santuario():
@@ -132,7 +131,6 @@ def estacao_ferroviaria():
 def contato():
     return render_template('contato.html')
 
-
 @app.route('/visitar/<slug>')
 def visitar(slug):
     if slug not in MONUMENTOS_POR_SLUG:
@@ -150,10 +148,6 @@ def qrcode_monumento(slug):
     if slug not in MONUMENTOS_POR_SLUG:
         abort(404)
     return Response(QRCodeService.gerar_png(_endereco_visita(slug)), mimetype='image/png')
-    base = app.config.get('SITE_URL', '').rstrip('/')
-    caminho = url_for('visitar', slug=slug)
-    endereco = base + caminho if base else url_for('visitar', slug=slug, _external=True)
-    return Response(QRCodeService.gerar_png(endereco), mimetype='image/png')
 
 
 @app.route('/busca')
